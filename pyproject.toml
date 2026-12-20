@@ -1,0 +1,10 @@
+[project]
+name = "stock-relationship-network"
+version = "1.0.0"
+description = "A reproducible stock correlation graph explorer for SI 507"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"

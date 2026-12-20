@@ -1,0 +1,170 @@
+{
+  "generated_at_utc": "2026-12-14T01:38:43.376315+00:00",
+  "python": "3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ]",
+  "source_sha256": {
+    "stocknet/__init__.py": "8f01b30a265cdd7e303216db362b9d4d6bdb09606524b018a18a005c04079c05",
+    "stocknet/__main__.py": "e50f0923be3c7e180a7e9446cfa7d43db7b990c1c609340f6fa9c545eded8444",
+    "stocknet/cli.py": "49bdf8df9b4429b0b44c6fab28466538993a9cdc5a6c73b19cb02d6ea7351b4f",
+    "stocknet/data.py": "a9f95d1833b5d7fb33eb7a15e627cb696ac6cf9fd6a0b50563fad538237730a1",
+    "stocknet/graph.py": "8fc7b00588fe3ed5c413dd11b7ff6a6187bf0b8227aaef4414b4afe08f9d2e4c",
+    "stocknet/portfolio.py": "8d60385498fa9b6874b330a074923ef22b9abe95d92e73d4b76f3abd35320a12",
+    "stocknet/viz.py": "f620031dffbf2adeea17a82a5424fe88aac71c05fe893b1cc893ff5261e470fd",
+    "scripts/analyze.py": "1310a594dbae95feb888f154c1f955763e77b88d937fa6b99f234be350daa3ce",
+    "scripts/benchmark.py": "0aaefa6fd24d3acc33d9126e0172859b1c6b803a1c110cc01e4bb4aa4c128c2b",
+    "scripts/download_data.py": "4c55c8890578f664eb41a47a8e3324ad5d859ce0ffd377a97f419e4e2e5cf0a5",
+    "scripts/mutation_check.py": "9c89ef9e8347d885a5a45c964adce76cf69150e377949f705b38aa132ebb03ab",
+    "scripts/smoke_ui.py": "783edd2d3e6bd927e33b3f160f1b92dd9bab0653e12970775e8b52ebf37b8777",
+    "scripts/verify_snapshot.py": "1dd48230f872cab6f976f8789ce067586086db06d0693d0d15a96512ee00e5ad"
+  },
+  "test_sha256": {
+    "tests/test_cli.py": "ff8919845011c23aaf30f845dd23d872a9b9e4d5b1d2bb81a747fcf006409cb2",
+    "tests/test_data.py": "a2232c2c7cdc9a9dbeb3d233b24d286f3e499577a5cf2f97b7cb8507dfd7d519",
+    "tests/test_download.py": "32b3f1cee8c3bfe97e33e9e3f1da80ee4985cc6553a1181cac86340ab73655b2",
+    "tests/test_graph.py": "8d52fb45937e87ba47736aca2765cd998bd6cfa5ed23b10f8dbbebec70bb8f85",
+    "tests/test_portfolio.py": "f6869c6f5803ecbde23486c41a1792ef0b4436e8498f9ecc65aa4db59aa966f3"
+  },
+  "mutants": [
+    {
+      "id": "inclusive_threshold",
+      "description": "Use >= instead of the specified strict > threshold",
+      "file": "stocknet/graph.py",
+      "returncode": 1,
+      "duration_seconds": 0.5288338329999078,
+      "tests": 72,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_graph::test_edges_use_strict_positive_threshold_and_keep_isolates",
+        "tests.test_graph::test_graph_and_matrix_components_match_independent_oracle[83-0.6]"
+      ],
+      "output_tail": ".................................F.....................F................ [100%]\n=================================== FAILURES ===================================\n__________ test_edges_use_strict_positive_threshold_and_keep_isolates __________\n\n    def test_edges_use_strict_positive_threshold_and_keep_isolates():\n        just_above = np.nextafter(0.6, 1.0)\n        matrix = correlations(\n            [\"D\", \"B\", \"E\", \"C\", \"A\"],\n            [(\"A\", \"B\", 0.6), (\"A\", \"C\", just_above),\n             (\"A\", \"D\", -0.95), (\"A\", \"E\", np.nan), (\"B\", \"D\", 0.9)],\n        )\n        graph = StockNetwork(matrix, threshold=0.6)\n        assert graph.nodes == (\"A\", \"B\", \"C\", \"D\", \"E\")\n>       assert graph.adjacency == {\n            \"A\": {\"C\": just_above}, \"B\": {\"D\": 0.9},\n            \"C\": {\"A\": just_above}, \"D\": {\"B\": 0.9}, \"E\": {},\n        }\nE       AssertionError: assert {'A': {'B': 0...B': 0.9}, ...} == {'A': {'C': n...B': 0.9}, ...}\nE         \nE         Omitting 3 identical items, use -vv to show\nE         Differing items:\nE         {'A': {'B': 0.6, 'C': 0.6000000000000001}} != {'A': {'C': np.float64(0.6000000000000001)}}\nE         {'B': {'A': 0.6, 'D': 0.9}} != {'B': {'D': 0.9}}\nE         Use -v to get more diff\n\ntests/test_graph.py:49: AssertionError\n______ test_graph_and_matrix_components_match_independent_oracle[83-0.6] _______\n\nseed = 83, threshold = 0.6\n\n    @pytest.mark.parametrize(\"seed,threshold\", [(12, 0), (83, 0.6), (109, 1)])\n    def test_graph_and_matrix_components_match_independent_oracle(seed, threshold):\n        rng = np.random.default_rng(seed)\n        values = rng.uniform(-1, 1, size=(12, 12))\n        values = (values + values.T) / 2\n        np.fill_diagonal(values, 1)\n        values[0, 1] = values[1, 0] = 0.6\n        values[2, 3] = values[3, 2] = np.nan\n        nodes = [f\"S{i:02d}\" for i in range(12)]\n        matrix = pd.DataFrame(values, index=nodes, columns=nodes)\n        expected = component_oracle(matrix, threshold)\n>       assert StockNetwork(matrix, threshold).components() == expected\nE       AssertionError: assert [['S07', 'S09... ['S05'], ...] == [['S07', 'S09... ['S03'], ...]\nE         \nE         At index 1 diff: ['S00', 'S01'] != ['S04', 'S08']\nE         Right contains one more item: ['S11']\nE         Use -v to get more diff\n\ntests/test_graph.py:170: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_graph.py::test_edges_use_strict_positive_threshold_and_keep_isolates\nFAILED tests/test_graph.py::test_graph_and_matrix_components_match_independent_oracle[83-0.6]\n2 failed, 70 passed in 0.40s\n",
+      "passed": 70,
+      "status": "caught"
+    },
+    {
+      "id": "absolute_correlation",
+      "description": "Create edges for large negative correlations as well as positive ones",
+      "file": "stocknet/graph.py",
+      "returncode": 1,
+      "duration_seconds": 0.5206556659999251,
+      "tests": 72,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_cli::test_summary_counts_both_ends_of_an_edge",
+        "tests.test_cli::test_unreachable_path_is_json_null",
+        "tests.test_graph::test_edges_use_strict_positive_threshold_and_keep_isolates",
+        "tests.test_graph::test_graph_and_matrix_components_match_independent_oracle[83-0.6]"
+      ],
+      "output_tail": "6t8q15h0000gn/T/pytest-of-xiaoyuchendoc/pytest-12/test_unreachabl...8q15h0000gn/T/pytest-of-xiaoyuchendoc/pytest-12/test_unreachable_path_is_json_0/labels.csv', '--min-observations', '2']\ncapsys = <_pytest.capture.CaptureFixture object at 0x10a2eff80>\n\n    def test_unreachable_path_is_json_null(snapshot, capsys):\n        assert main([\"path\", \"a\", \"c\", \"--json\", *snapshot]) == 0\n>       assert json.loads(capsys.readouterr().out) == {\"path\": None, \"hops\": None}\nE       AssertionError: assert {'hops': 1, '...': ['A', 'C']} == {'hops': None, 'path': None}\nE         \nE         Differing items:\nE         {'hops': 1} != {'hops': None}\nE         {'path': ['A', 'C']} != {'path': None}\nE         Use -v to get more diff\n\ntests/test_cli.py:36: AssertionError\n__________ test_edges_use_strict_positive_threshold_and_keep_isolates __________\n\n    def test_edges_use_strict_positive_threshold_and_keep_isolates():\n        just_above = np.nextafter(0.6, 1.0)\n        matrix = correlations(\n            [\"D\", \"B\", \"E\", \"C\", \"A\"],\n            [(\"A\", \"B\", 0.6), (\"A\", \"C\", just_above),\n             (\"A\", \"D\", -0.95), (\"A\", \"E\", np.nan), (\"B\", \"D\", 0.9)],\n        )\n        graph = StockNetwork(matrix, threshold=0.6)\n        assert graph.nodes == (\"A\", \"B\", \"C\", \"D\", \"E\")\n>       assert graph.adjacency == {\n            \"A\": {\"C\": just_above}, \"B\": {\"D\": 0.9},\n            \"C\": {\"A\": just_above}, \"D\": {\"B\": 0.9}, \"E\": {},\n        }\nE       AssertionError: assert {'A': {'C': 0...B': 0.9}, ...} == {'A': {'C': n...B': 0.9}, ...}\nE         \nE         Omitting 3 identical items, use -vv to show\nE         Differing items:\nE         {'D': {'A': -0.95, 'B': 0.9}} != {'D': {'B': 0.9}}\nE         {'A': {'C': 0.6000000000000001, 'D': -0.95}} != {'A': {'C': np.float64(0.6000000000000001)}}\nE         Use -v to get more diff\n\ntests/test_graph.py:49: AssertionError\n______ test_graph_and_matrix_components_match_independent_oracle[83-0.6] _______\n\nseed = 83, threshold = 0.6\n\n    @pytest.mark.parametrize(\"seed,threshold\", [(12, 0), (83, 0.6), (109, 1)])\n    def test_graph_and_matrix_components_match_independent_oracle(seed, threshold):\n        rng = np.random.default_rng(seed)\n        values = rng.uniform(-1, 1, size=(12, 12))\n        values = (values + values.T) / 2\n        np.fill_diagonal(values, 1)\n        values[0, 1] = values[1, 0] = 0.6\n        values[2, 3] = values[3, 2] = np.nan\n        nodes = [f\"S{i:02d}\" for i in range(12)]\n        matrix = pd.DataFrame(values, index=nodes, columns=nodes)\n        expected = component_oracle(matrix, threshold)\n>       assert StockNetwork(matrix, threshold).components() == expected\nE       AssertionError: assert [['S00', 'S01...02'], ['S06']] == [['S07', 'S09... ['S03'], ...]\nE         \nE         At index 0 diff: ['S00', 'S01', 'S03', 'S04', 'S05', 'S07', 'S08', 'S09', 'S10', 'S11'] != ['S07', 'S09', 'S10']\nE         Right contains 6 more items, first extra item: ['S01']\nE         Use -v to get more diff\n\ntests/test_graph.py:170: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_cli.py::test_summary_counts_both_ends_of_an_edge - Assertio...\nFAILED tests/test_cli.py::test_unreachable_path_is_json_null - AssertionError...\nFAILED tests/test_graph.py::test_edges_use_strict_positive_threshold_and_keep_isolates\nFAILED tests/test_graph.py::test_graph_and_matrix_components_match_independent_oracle[83-0.6]\n4 failed, 68 passed in 0.40s\n",
+      "passed": 68,
+      "status": "caught"
+    },
+    {
+      "id": "lifo_shortest_path",
+      "description": "Replace the shortest-path BFS queue with a LIFO stack",
+      "file": "stocknet/graph.py",
+      "returncode": 1,
+      "duration_seconds": 0.5102683329999991,
+      "tests": 72,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_graph::test_shortest_path_does_not_take_a_lifo_detour"
+      ],
+      "output_tail": ".........................................F.............................. [100%]\n=================================== FAILURES ===================================\n________________ test_shortest_path_does_not_take_a_lifo_detour ________________\n\n    def test_shortest_path_does_not_take_a_lifo_detour():\n        # The two routes take two and four hops. A stack visits Z before B.\n        nodes = list(\"ABTXYZ\")\n        matrix = pd.DataFrame(0.5, index=nodes, columns=nodes)\n        for node in nodes:\n            matrix.loc[node, node] = 1.0\n        for route in (\"ABT\", \"AZYXT\"):\n            for left, right in zip(route, route[1:]):\n                matrix.loc[left, right] = matrix.loc[right, left] = 0.7\n        graph = StockNetwork(matrix, threshold=0.6)\n>       assert graph.shortest_path(\"A\", \"T\") == [\"A\", \"B\", \"T\"]\nE       AssertionError: assert ['A', 'Z', 'Y', 'X', 'T'] == ['A', 'B', 'T']\nE         \nE         At index 1 diff: 'Z' != 'B'\nE         Left contains 2 more items, first extra item: 'X'\nE         Use -v to get more diff\n\ntests/test_graph.py:121: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_graph.py::test_shortest_path_does_not_take_a_lifo_detour - ...\n1 failed, 71 passed in 0.39s\n",
+      "passed": 71,
+      "status": "caught"
+    },
+    {
+      "id": "fill_missing_prices",
+      "description": "Forward-fill missing prices before calculating returns",
+      "file": "stocknet/data.py",
+      "returncode": 1,
+      "duration_seconds": 0.49871837500006677,
+      "tests": 72,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_data::test_missing_prices_are_not_filled_or_bridged_even_after_ticker_selection"
+      ],
+      "output_tail": "..................F..................................................... [100%]\n=================================== FAILURES ===================================\n__ test_missing_prices_are_not_filled_or_bridged_even_after_ticker_selection ___\n\n    def test_missing_prices_are_not_filled_or_bridged_even_after_ticker_selection():\n        # BBB supplies the union-grid date missing from AAA's own history.\n        data = PriceDataset.from_frame(\n            price_frame(\n                [\n                    (\"2024-01-01\", \"AAA\", 100),\n                    (\"2024-01-03\", \"AAA\", 121),\n                    (\"2024-01-04\", \"AAA\", 133.1),\n                    (\"2024-01-01\", \"BBB\", 50),\n                    (\"2024-01-02\", \"BBB\", 55),\n                    (\"2024-01-03\", \"BBB\", 60),\n                    (\"2024-01-04\", \"BBB\", 66),\n                ]\n            )\n        )\n        result = data.daily_returns(tickers=[\"AAA\"])\n        assert result.index.tolist() == list(pd.date_range(\"2024-01-01\", periods=4))\n>       np.testing.assert_allclose(\n            result[\"AAA\"], [np.nan, np.nan, np.nan, 0.1], equal_nan=True\n        )\n\ntests/test_data.py:106: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (<function assert_allclose.<locals>.compare at 0x11b2eb420>, array([ nan, 0.  , 0.21, 0.1 ]), array([nan, nan, nan, 0.1]))\nkwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=0', 'strict': False, ...}\n\n    @wraps(func)\n    def inner(*args, **kwds):\n        with self._recreate_cm():\n>           return func(*args, **kwds)\nE           AssertionError: \nE           Not equal to tolerance rtol=1e-07, atol=0\nE           \nE           nan location mismatch:\nE            ACTUAL: array([ nan, 0.  , 0.21, 0.1 ])\nE            DESIRED: array([nan, nan, nan, 0.1])\n\n/opt/anaconda3/lib/python3.12/contextlib.py:81: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_data.py::test_missing_prices_are_not_filled_or_bridged_even_after_ticker_selection\n1 failed, 71 passed in 0.38s\n",
+      "passed": 71,
+      "status": "caught"
+    },
+    {
+      "id": "population_volatility",
+      "description": "Use population standard deviation instead of sample standard deviation",
+      "file": "stocknet/portfolio.py",
+      "returncode": 1,
+      "duration_seconds": 0.49162891599996783,
+      "tests": 72,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_portfolio::test_daily_rebalanced_equal_weights_and_sample_volatility"
+      ],
+      "output_tail": "..........................................................F............. [100%]\n=================================== FAILURES ===================================\n__________ test_daily_rebalanced_equal_weights_and_sample_volatility ___________\n\n    def test_daily_rebalanced_equal_weights_and_sample_volatility():\n        returns = return_frame({\"AAA\": [0.1, -0.1, 0.2, 0], \"BBB\": [-0.1, 0.1, 0, 0.2]})\n        result = compare_portfolios(returns, {\"pair\": [\"AAA\", \"BBB\"]}, min_observations=2)[\"pair\"]\n    \n        # Equal weights each day produce 0, 0, 10%, 10%, rather than buy-and-hold weights.\n        assert result.cumulative_return == pytest.approx(0.21)\n>       assert result.annualized_volatility == pytest.approx(\n            np.std([0, 0, 0.1, 0.1], ddof=1) * np.sqrt(252)\n        )\nE       assert 0.7937253933193773 == 0.9165151389911681 \u00b1 9.2e-07\nE         \nE         comparison failed\nE         Obtained: 0.7937253933193773\nE         Expected: 0.9165151389911681 \u00b1 9.2e-07\n\ntests/test_portfolio.py:23: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_portfolio.py::test_daily_rebalanced_equal_weights_and_sample_volatility\n1 failed, 71 passed in 0.37s\n",
+      "passed": 71,
+      "status": "caught"
+    },
+    {
+      "id": "omit_initial_wealth",
+      "description": "Exclude initial wealth from the running peak used for drawdown",
+      "file": "stocknet/portfolio.py",
+      "returncode": 1,
+      "duration_seconds": 0.49597975000006045,
+      "tests": 72,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_portfolio::test_drawdown_includes_initial_wealth_and_later_peaks[series0--0.1]"
+      ],
+      "output_tail": "..............................................................F......... [100%]\n=================================== FAILURES ===================================\n_____ test_drawdown_includes_initial_wealth_and_later_peaks[series0--0.1] ______\n\nseries = [-0.1, 0.05, 0.1], expected = -0.1\n\n    @pytest.mark.parametrize(\n        \"series,expected\", [([-0.1, 0.05, 0.1], -0.1), ([0.2, -0.25, 0.1], -0.25)]\n    )\n    def test_drawdown_includes_initial_wealth_and_later_peaks(series, expected):\n        result = compare_portfolios(\n            return_frame({\"AAA\": series}), {\"single\": [\"AAA\"]}, min_observations=2\n        )[\"single\"]\n>       assert result.max_drawdown == pytest.approx(expected)\nE       assert 0.0 == -0.1 \u00b1 1.0e-07\nE         \nE         comparison failed\nE         Obtained: 0.0\nE         Expected: -0.1 \u00b1 1.0e-07\n\ntests/test_portfolio.py:81: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_portfolio.py::test_drawdown_includes_initial_wealth_and_later_peaks[series0--0.1]\n1 failed, 71 passed in 0.37s\n",
+      "passed": 71,
+      "status": "caught"
+    },
+    {
+      "id": "filter_before_returns",
+      "description": "Slice prices first, losing the prior price for the first selected return",
+      "file": "stocknet/data.py",
+      "returncode": 1,
+      "duration_seconds": 0.49552733299992724,
+      "tests": 72,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_tests": [
+        "tests.test_data::test_returns_use_chronological_prices_and_are_calculated_before_date_filter"
+      ],
+      "output_tail": ".................F...................................................... [100%]\n=================================== FAILURES ===================================\n_ test_returns_use_chronological_prices_and_are_calculated_before_date_filter __\n\n    def test_returns_use_chronological_prices_and_are_calculated_before_date_filter():\n        data = PriceDataset.from_frame(\n            price_frame(\n                [\n                    (\"2024-01-03\", \"AAA\", 99),\n                    (\"2024-01-01\", \"AAA\", 100),\n                    (\"2024-01-04\", \"AAA\", 99),\n                    (\"2024-01-02\", \"AAA\", 110),\n                ]\n            )\n        )\n        np.testing.assert_allclose(\n            data.daily_returns()[\"AAA\"], [np.nan, 0.1, -0.1, 0], equal_nan=True\n        )\n        selected = data.daily_returns(start=\"2024-01-03\", end=\"2024-01-03\")\n        assert selected.index.tolist() == [pd.Timestamp(\"2024-01-03\")]\n>       assert selected.iloc[0, 0] == pytest.approx(-0.1)\nE       assert np.float64(nan) == -0.1 \u00b1 1.0e-07\nE         \nE         comparison failed\nE         Obtained: nan\nE         Expected: -0.1 \u00b1 1.0e-07\n\ntests/test_data.py:86: AssertionError\n- generated xml file: /private./pytest-results.xml -\n=========================== short test summary info ============================\nFAILED tests/test_data.py::test_returns_use_chronological_prices_and_are_calculated_before_date_filter\n1 failed, 71 passed in 0.38s\n",
+      "passed": 71,
+      "status": "caught"
+    }
+  ],
+  "baseline": {
+    "returncode": 0,
+    "duration_seconds": 0.4895403749999332,
+    "tests": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failed_tests": [],
+    "output_tail": "........................................................................ [100%]\n- generated xml file: /private./pytest-results.xml -\n72 passed in 0.36s\n",
+    "passed": 72
+  },
+  "production_source_unchanged": true,
+  "summary": {
+    "caught": 7,
+    "survived": 0,
+    "invalid": 0,
+    "total": 7
+  },
+  "all_mutants_caught": true
+}

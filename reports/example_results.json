@@ -1,0 +1,264 @@
+{
+  "generated_at_utc": "2026-12-14T01:36:16.875370+00:00",
+  "prices_sha256": "c526b55713638a9bb803acd25a0e1ef56e51c562a42b6c3569677dfa20d577ea",
+  "audit": {
+    "input_rows": 735215,
+    "duplicate_rows_removed": 0,
+    "price_records": 735215,
+    "tickers": 503,
+    "trading_dates": 1484,
+    "missing_price_cells": 11237,
+    "date_start": "2021-01-04",
+    "date_end": "2026-11-30"
+  },
+  "finite_return_values": 734712,
+  "stocks_with_missing_prices": 16,
+  "largest_missing_price_counts": {
+    "VYLR": 1442,
+    "HONA": 1367,
+    "FDXF": 1354,
+    "Q": 1209,
+    "SNDK": 1033,
+    "GEV": 812,
+    "SOLV": 811,
+    "RDDT": 808,
+    "VLTO": 692,
+    "SN": 646
+  },
+  "graph_summaries": [
+    {
+      "threshold": 0.3,
+      "nodes": 503,
+      "edges": 43018,
+      "density": 0.34072853714367185,
+      "components": 4,
+      "largest_component": 500,
+      "isolates": 3
+    },
+    {
+      "threshold": 0.6,
+      "nodes": 503,
+      "edges": 1469,
+      "density": 0.011635367080386209,
+      "components": 205,
+      "largest_component": 177,
+      "isolates": 161
+    },
+    {
+      "threshold": 0.8,
+      "nodes": 503,
+      "edges": 142,
+      "density": 0.0011247257490911108,
+      "components": 423,
+      "largest_component": 11,
+      "isolates": 381
+    }
+  ],
+  "neighbors_at_0_6": {
+    "AAPL": [],
+    "NVDA": [
+      {
+        "ticker": "MPWR",
+        "correlation": 0.6705221688185175,
+        "shared_return_dates": 1483,
+        "name": "Monolithic Power Systems"
+      },
+      {
+        "ticker": "KLAC",
+        "correlation": 0.6459530886522254,
+        "shared_return_dates": 1483,
+        "name": "KLA Corporation"
+      },
+      {
+        "ticker": "AMD",
+        "correlation": 0.6411513071628455,
+        "shared_return_dates": 1483,
+        "name": "Advanced Micro Devices"
+      },
+      {
+        "ticker": "LRCX",
+        "correlation": 0.6362367386735256,
+        "shared_return_dates": 1483,
+        "name": "Lam Research"
+      },
+      {
+        "ticker": "AMAT",
+        "correlation": 0.6349551441035656,
+        "shared_return_dates": 1483,
+        "name": "Applied Materials"
+      }
+    ],
+    "JPM": [
+      {
+        "ticker": "BAC",
+        "correlation": 0.8102760341080228,
+        "shared_return_dates": 1483,
+        "name": "Bank of America"
+      },
+      {
+        "ticker": "C",
+        "correlation": 0.7592766581883228,
+        "shared_return_dates": 1483,
+        "name": "Citigroup"
+      },
+      {
+        "ticker": "GS",
+        "correlation": 0.7516208314970153,
+        "shared_return_dates": 1483,
+        "name": "Goldman Sachs"
+      },
+      {
+        "ticker": "WFC",
+        "correlation": 0.7507361861839106,
+        "shared_return_dates": 1483,
+        "name": "Wells Fargo"
+      },
+      {
+        "ticker": "MS",
+        "correlation": 0.7312724438411069,
+        "shared_return_dates": 1483,
+        "name": "Morgan Stanley"
+      }
+    ],
+    "XOM": [
+      {
+        "ticker": "CVX",
+        "correlation": 0.85721477600944,
+        "shared_return_dates": 1483,
+        "name": "Chevron Corporation"
+      },
+      {
+        "ticker": "COP",
+        "correlation": 0.840828951116804,
+        "shared_return_dates": 1483,
+        "name": "ConocoPhillips"
+      },
+      {
+        "ticker": "EOG",
+        "correlation": 0.7986343903698916,
+        "shared_return_dates": 1483,
+        "name": "EOG Resources"
+      },
+      {
+        "ticker": "DVN",
+        "correlation": 0.7736552775484958,
+        "shared_return_dates": 1483,
+        "name": "Devon Energy"
+      },
+      {
+        "ticker": "FANG",
+        "correlation": 0.7636487268746625,
+        "shared_return_dates": 1483,
+        "name": "Diamondback Energy"
+      }
+    ]
+  },
+  "indirect_connection_at_0_6": {
+    "path": [
+      "A",
+      "IQV",
+      "CRL"
+    ],
+    "direct_endpoint_correlation": 0.5963185243945676,
+    "edge_correlations": [
+      0.6618816359790038,
+      0.722919604319843
+    ]
+  },
+  "portfolio_inputs": {
+    "Portfolio A": [
+      "AAPL",
+      "MSFT",
+      "NVDA",
+      "GOOGL"
+    ],
+    "Portfolio B": [
+      "AAPL",
+      "JPM",
+      "XOM",
+      "JNJ"
+    ]
+  },
+  "portfolios": {
+    "Portfolio A": {
+      "tickers": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "GOOGL"
+      ],
+      "n_observations": 1483,
+      "start": "2021-01-05",
+      "end": "2026-11-30",
+      "mean_correlation": 0.5122825548640653,
+      "annualized_volatility": 0.278810691275702,
+      "cumulative_return": 3.7304513465382945,
+      "max_drawdown": -0.4016506761083253
+    },
+    "Portfolio B": {
+      "tickers": [
+        "AAPL",
+        "JPM",
+        "XOM",
+        "JNJ"
+      ],
+      "n_observations": 1483,
+      "start": "2021-01-05",
+      "end": "2026-11-30",
+      "mean_correlation": 0.20570290894726806,
+      "annualized_volatility": 0.15520208148950745,
+      "cumulative_return": 2.355765506737127,
+      "max_drawdown": -0.16493903082906747
+    }
+  },
+  "full_universe_benchmarks": [
+    {
+      "n_stocks": 503,
+      "threshold": 0.3,
+      "n_edges": 43018,
+      "n_components": 4,
+      "density": 0.3407285371436718,
+      "adjacency_build_ms": 50.760708,
+      "matrix_build_ms": 2.647583,
+      "adjacency_median_ms": 0.894584,
+      "matrix_median_ms": 6.847834,
+      "speedup": 7.65476914409379,
+      "adjacency_visits_budget": 86539,
+      "matrix_cells_budget": 253009,
+      "repeats": 9,
+      "results_equal": true
+    },
+    {
+      "n_stocks": 503,
+      "threshold": 0.6,
+      "n_edges": 1469,
+      "n_components": 205,
+      "density": 0.0116353670803862,
+      "adjacency_build_ms": 43.690834,
+      "matrix_build_ms": 2.342708,
+      "adjacency_median_ms": 0.18975,
+      "matrix_median_ms": 42.65775,
+      "speedup": 224.8102766798419,
+      "adjacency_visits_budget": 3441,
+      "matrix_cells_budget": 253009,
+      "repeats": 9,
+      "results_equal": true
+    },
+    {
+      "n_stocks": 503,
+      "threshold": 0.8,
+      "n_edges": 142,
+      "n_components": 423,
+      "density": 0.0011247257490911,
+      "adjacency_build_ms": 42.82875,
+      "matrix_build_ms": 3.346125,
+      "adjacency_median_ms": 0.238208,
+      "matrix_median_ms": 44.132709,
+      "speedup": 185.26963410128965,
+      "adjacency_visits_budget": 787,
+      "matrix_cells_budget": 253009,
+      "repeats": 9,
+      "results_equal": true
+    }
+  ]
+}
